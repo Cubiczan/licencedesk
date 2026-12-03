@@ -64,7 +64,7 @@ export function createUaid(input: AgentIdentityInput): { uaid: string; canonical
   return { uaid, canonical };
 }
 
-export function deskIdentity(role: "quote" | "treasury" | "comps", parent = "licencedesk.eth"): { uaid: string; canonical: string } {
+export function deskIdentity(role: "quote" | "treasury" | "comps", parent = "cubiczan-licence.eth"): { uaid: string; canonical: string } {
   const nativeId = role === "quote" || role === "treasury" || role === "comps" ? `${role}.${parent}` : parent;
   return createUaid({
     registry: "licencedesk",

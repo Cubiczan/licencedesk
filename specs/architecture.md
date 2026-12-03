@@ -2,7 +2,7 @@
 
 Author: Sam Desigan, CFO.
 
-LicenceDesk is three agents under one ENS parent, plus a public desk UI. Hedera testnet is where money moves and where the books are kept. Ethereum Sepolia is where the names live, and where the Uniswap read (and optional swap) happens. The two chains are not bridged. The treasury looks at both and writes its decision down on Hedera.
+LicenceDesk is three agents under one ENS parent, plus a public desk UI. The parent defaults to `cubiczan-licence.eth` because `licencedesk.eth` was taken by kickoff (see `specs/name-check.md`). Hedera testnet is where money moves and where the books are kept. Ethereum Sepolia is where the names live, and where the Uniswap read (and optional swap) happens. The two chains are not bridged. The treasury looks at both and writes its decision down on Hedera.
 
 ```
 hire agent / MCP / A2A
