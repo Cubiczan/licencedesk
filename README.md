@@ -18,7 +18,7 @@ ETHGlobal Agentic Markets, December 2026. Classic "From Scratch". Testnets only.
 - `POST /api/mcp` lists tools. Calling a tool returns the paid URL rather than a free quote.
 - `GET /.well-known/agent.json` is the A2A card. Endpoint fields are the ENS text records only.
 
-With `X402_ENABLED=true` and a quote account id, `GET /api/quote` returns **402** and a `PAYMENT-REQUIRED` header for the exact scheme on `hedera:testnet`, settled by Blocky402 (`https://api.testnet.blocky402.com`, fee payer advertised as `0.0.7162784`). That was checked against the live facilitator. No toll was paid from this build, because this machine has no Hedera key.
+With `X402_ENABLED=true` and a quote account id, `GET /api/quote` returns **402** and a `PAYMENT-REQUIRED` header for the exact scheme on `hedera:testnet`, settled by Blocky402 (`https://api.testnet.blocky402.com`, fee payer advertised as `0.0.7162784`). That was checked against the live facilitator. One toll was settled on 3 Dec; see `docs/onchain-log.md`.
 
 ## Setup
 
@@ -110,11 +110,13 @@ Feedback for the Uniswap team is `FEEDBACK.md`. Submit it at https://developers.
 
 ## Still open against the prize checklists
 
-- The names are not registered yet. `npm run ens:status` shows `cubiczan-licence` available. Until `ens:records` has run, the fleet is honestly empty.
-- No Hedera account, topic, or paid toll exists yet. `hedera:setup` and `buy:quote` are the steps. Qualifying revenue still needs a payer that is not one of our accounts.
-- The SaucerSwap swap and the Uniswap swap are coded and the quotes are live. Neither has been signed.
-- ERC-8004 registry link is not set. HCS-14 ids are computed locally and are written on chain only when a decision or a toll is logged to HCS.
-- Enhanced Access Control (treasury key limited to its own price record) is not granted. The resolver has to exist first.
+On-chain results from 3 Dec are in `docs/onchain-log.md`.
+
+- Names: `cubiczan-licence.eth` is registered on Sepolia, with `quote`, `treasury` and `comps` registered in its subregistry. All three subnames carry their ENSIP-26 records, and `quote` has the ENSIP-31 `payment-preference` record. The endpoint records still point at `http://localhost:3000`.
+- Hedera: ledger topic `0.0.11720515` and audit topic `0.0.11720516` exist. One x402 toll of 0.001 HBAR settled through Blocky402, tagged `self-test`. Qualifying revenue still needs a payer that is not one of our accounts. Two accounts created by `hedera:setup` (3 HBAR each) have lost keys.
+- Swaps: the Uniswap swap on Sepolia is signed. The SaucerSwap swap is not: the treasury float is about 0.34 HBAR, so the decision is `hold`. Funding needs the Hedera faucet, which needs a browser.
+- ERC-8004 registry link is not set. HCS-14 ids are computed locally.
+- Enhanced Access Control (treasury key limited to its own price record) is not granted.
 - No Vercel deployment yet, so there is no public demo URL. The app is the Next.js server above.
 - No demo video.
 - The Trading API path is implemented and unexercised until `UNISWAP_API_KEY` is set.
