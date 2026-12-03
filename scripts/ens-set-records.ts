@@ -3,7 +3,7 @@
  * Requires the names to already resolve, and AGENT_ETH_PRIVATE_KEY to be the
  * account allowed to set records (the name owner, unless a hot key was scoped).
  */
-import { createWalletClient, http, namehash, type Hex } from "viem";
+import { createPublicClient, createWalletClient, http, namehash, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
 import { deskConfig } from "../src/lib/config";
@@ -18,7 +18,17 @@ if (!key) {
 
 const config = deskConfig();
 const account = privateKeyToAccount(key.startsWith("0x") ? (key as Hex) : (`0x${key}` as Hex));
-const wallet = createWalletClient({ account, chain: sepolia, transport: http(config.sepoliaRpc) });
+const transport = http(config.sepoliaRpc);
+const wallet = createWalletClient({ account, chain: sepolia, transport });
+const publicClient = createPublicClient({ chain: sepolia, transport });
+
+async function waitFor(hash: Hex, label: string) {
+  const receipt = await publicClient.waitForTransactionReceipt({ hash });
+  if (receipt.status !== "success") {
+    throw new Error(`${label} ${hash} status ${receipt.status}`);
+  }
+  return receipt;
+}
 
 const textAbi = [
   {
@@ -97,6 +107,7 @@ async function setOne(resolver: Hex, ensName: string, keyName: string, value: st
       functionName: "setText",
       args: [namehash(ensName), keyName, value],
     });
+    await waitFor(hash, `setText node ${ensName} ${keyName}`);
     console.log(`setText node ${ensName} ${keyName} ${hash}`);
     return;
   } catch (error) {
@@ -108,6 +119,7 @@ async function setOne(resolver: Hex, ensName: string, keyName: string, value: st
     functionName: "setText",
     args: [dnsEncode(ensName), keyName, value],
   });
+  await waitFor(hash, `setText dns ${ensName} ${keyName}`);
   console.log(`setText dns ${ensName} ${keyName} ${hash}`);
 }
 
@@ -130,6 +142,7 @@ for (const role of ["quote", "treasury", "comps"] as const) {
         functionName: "setData",
         args: [namehash(ensName), "payment-preference", sepoliaNativeEthPreference()],
       });
+      await waitFor(hash, "setData payment-preference");
       console.log(`setData payment-preference ${hash}`);
     } catch (error) {
       console.log(`payment-preference data record was not set: ${error instanceof Error ? error.message : error}`);
