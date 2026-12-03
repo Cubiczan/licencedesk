@@ -29,7 +29,7 @@ The name was registered with the shared `PublicResolverV2` (`0xdC4a…386F`). Th
 
 ## ENSIP-26 and ENSIP-31 records
 
-`npm run ens:records` wrote the records but does not wait for receipts, so two of its transactions collided on the nonce (`replacement transaction underpriced`). A follow-up pass sent only the missing records one at a time and waited for each receipt. Read back through the universal resolver, all three subnames now have `agent-context`, `agent-endpoint[mcp]`, `agent-endpoint[a2a]`, `agent-endpoint[web]`, `description` and `url`. `quote` also has the ENSIP-31 `payment-preference` data record.
+`npm run ens:records` wrote the records but, in that run, did not wait for receipts, so two of its transactions collided on the nonce (`replacement transaction underpriced`). A follow-up pass sent only the missing records one at a time and waited for each receipt. The script now waits for each receipt before the next write. Read back through the universal resolver, all three subnames now have `agent-context`, `agent-endpoint[mcp]`, `agent-endpoint[a2a]`, `agent-endpoint[web]`, `description` and `url`. `quote` also has the ENSIP-31 `payment-preference` data record.
 
 - First record, `quote` `agent-context`: [0x9f872f1c…bd5](https://sepolia.etherscan.io/tx/0x9f872f1c91d9931be646e1edd806e923251a4f3ec315c046a253ef8080049bd5)
 - `quote` `payment-preference`: [0x5b78b5b0…b658](https://sepolia.etherscan.io/tx/0x5b78b5b0173b835c3a76ba47a8039b8c0836a0de5122eb8e1b182457f958b658)
@@ -51,9 +51,23 @@ The quote, treasury and comps roles all use the operator `0.0.11685850`. The x40
 
 - Settled x402 toll, 0.001 HBAR from `0.0.11720524` to `0.0.11685850`, fee payer Blocky402 `0.0.7162784`: [0.0.7162784-1796341210-681737496](https://hashscan.io/testnet/transaction/0.0.7162784-1796341210-681737496), 18:40:17. The quote response returned HTTP 200 with `paid: true`.
 - Revenue line on the ledger topic: sequence 1, 18:40:16.
-- Treasury decision on the audit topic: sequence 1, `hold`, 18:40:39. The treasury float was about 0.34 HBAR, under the 10 HBAR minimum float, so no SaucerSwap swap was signed.
+- Treasury decision on the audit topic: sequence 1, `hold`, 18:40:39. The treasury float was about 0.34 HBAR, under the 10 HBAR minimum float, so no SaucerSwap swap was signed at that time.
 - To let quotes run at all, the local `.env` sets `TREASURY_SHUTDOWN_TINYBARS=10000000` (0.1 HBAR) instead of the default 2 HBAR. The committed defaults are unchanged.
 
 ## Uniswap on Sepolia
 
 - SwapRouter02 `exactInputSingle`, 0.0001 ETH to 4.713158 USDC: [0xb7a249da…348c](https://sepolia.etherscan.io/tx/0xb7a249daa95da0ba756a3873a0875dfe4c68d4cceff207a90e7bb08f45e6348c), 18:40:48, status success.
+
+The Hedera faucet later sent 10 HBAR to operator `0.0.11685850`, bringing the balance to about 10.34 HBAR. No faucet transaction id was shown.
+
+## SaucerSwap on Hedera testnet
+
+`npm run treasury:act --execute --approve` at 18:45 ET. The 10 HBAR minimum float was left as the committed default. The balance was just above that floor, so the size was cut to the room left (0.32955918 HBAR), which is still above the 0.1 HBAR minimum trade. The local `.env` float was not lowered.
+
+- Audit topic [0.0.11720516](https://hashscan.io/testnet/topic/0.0.11720516) sequence 2 is a preview `convert` of 0.33706197 HBAR, written when the decision was printed without `--execute`.
+- Audit topic sequence 3 is the signed decision: `convert` 32,955,918 tinybars (0.32955918 HBAR), 18:45:15 ET.
+- SAUCE token associate: [0.0.11685850-1796341511-815196249](https://hashscan.io/testnet/transaction/0.0.11685850-1796341511-815196249), 18:45:16 ET.
+- SaucerSwap exact-input swap, status SUCCESS: native id [0.0.7314364-1796341512-009317740](https://hashscan.io/testnet/transaction/0.0.7314364-1796341512-009317740), EVM hash [0x8d95beb4…0397](https://hashscan.io/testnet/transaction/0x8d95beb4e16aeee1f36e7cc425b2d6200238f9541bd886628e6c867914600397), 18:45:17 ET. 0.32955918 HBAR in, 15.895878 SAUCE received (token `0.0.1183558`).
+- Cost line on the ledger topic: sequence 2, 18:45:17 ET.
+
+After the swap the operator held about 8.693 HBAR and 15.895878 SAUCE.
