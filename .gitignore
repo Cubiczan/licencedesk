@@ -8,6 +8,5 @@ coverage
 .env.*.local
 data/*.jsonl
 *.tsbuildinfo
-next-env.d.ts
 .vercel
 .DS_Store

@@ -1,0 +1,43 @@
+{
+  "name": "licencedesk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-to-agent data-licensing market. x402 quotes, Hedera books, ENS names.",
+  "author": "Sam Desigan, CFO",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "ens:status": "tsx scripts/ens-status.ts",
+    "ens:register": "tsx scripts/ens-register.ts",
+    "ens:records": "tsx scripts/ens-set-records.ts",
+    "hedera:setup": "tsx scripts/hedera-setup.ts",
+    "buy:quote": "tsx scripts/buy-quote.ts",
+    "treasury:act": "tsx scripts/treasury-act.ts",
+    "uniswap:swap": "tsx scripts/uniswap-swap.ts"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "^2.75.0",
+    "@x402/core": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "@x402/hedera": "^2.32.0",
+    "@x402/next": "^2.32.0",
+    "next": "^16.4.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
