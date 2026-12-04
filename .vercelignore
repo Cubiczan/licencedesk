@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.vercel
+.venv
+data/
+AGENTS.md
+*.log
+node_modules
+.next
+.git

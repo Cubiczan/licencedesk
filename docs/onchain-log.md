@@ -36,7 +36,7 @@ The name was registered with the shared `PublicResolverV2` (`0xdC4a…386F`). Th
 - Follow-up `comps` `description`: [0x892a36e0…a6](https://sepolia.etherscan.io/tx/0x892a36e04d55ea52d5c41837a3d2eaab146e17fd31c0a2c7db9a3f3464079ca6)
 - Follow-up `comps` `url`: [0xd572a205…f7fb](https://sepolia.etherscan.io/tx/0xd572a205c9cdd798fada5e0a8b50e98b649ca26eff9251e1f6f7842c6cc9f7fb)
 
-The endpoint records point at `http://localhost:3000` until there is a Vercel URL. They need rewriting after deployment.
+The endpoint records first pointed at `http://localhost:3000`. They were rewritten to https://licencedesk.vercel.app on 3 Dec after the Vercel deploy (see below).
 
 ## Hedera testnet
 
@@ -71,3 +71,39 @@ The Hedera faucet later sent 10 HBAR to operator `0.0.11685850`, bringing the ba
 - Cost line on the ledger topic: sequence 2, 18:45:17 ET.
 
 After the swap the operator held about 8.693 HBAR and 15.895878 SAUCE.
+
+## Live deployment
+
+The desk is at https://licencedesk.vercel.app, on the Cubiczan Vercel team, with Deployment Protection (SSO) turned off so the page is public. Production uses the committed treasury defaults. `HEDERA_TREASURY_KEY` and `AGENT_ETH_PRIVATE_KEY` were not set on Vercel, so a public `POST /api/treasury/act` cannot sign a swap. The operator key is set so a paid quote can write the HCS ledger.
+
+Checked at 21:58 ET on 3 Dec 2026:
+
+- `GET /` returns 200 and the LicenceDesk page. No authentication wall.
+- `GET /api/quote?dataset=trade-tape&records=1000` returns 402 with a `PAYMENT-REQUIRED` header for the exact scheme on `hedera:testnet`, amount 100000 tinybars, asset `0.0.0`, payTo `0.0.11685850`, fee payer `0.0.7162784`.
+- `GET /api/comps?dataset=trade-tape&records=1000` also returns 402.
+- `GET /api/markets` and `GET /.well-known/agent.json` return 200. The agent card endpoints are the live URL.
+
+Uniswap feedback to submit: https://github.com/Cubiczan/licencedesk/blob/main/FEEDBACK.md
+
+The first production deploy accidentally included the local `.env` (the CLI upload did not honour `.gitignore`). A `.vercelignore` was added, the app was redeployed without that file, and the first deployment (`dpl_GKZbBj21tbon8ZbFFa9eDiMMTxaF`) was deleted. The keys are testnet-only. Source was only visible to the Cubiczan Vercel team during the few minutes that deploy existed.
+
+## ENS records pointed at the live URL
+
+`npm run ens:records` with `PUBLIC_BASE_URL=https://licencedesk.vercel.app`, 21:58–22:02 ET on 3 Dec. Each write waited for a successful receipt. Read back through the Sepolia universal resolver and through `GET https://licencedesk.vercel.app/api/fleet`, all three subnames now have `url`, `agent-endpoint[web]`, `agent-endpoint[mcp]` and `agent-endpoint[a2a]` set to the live origin.
+
+Endpoint writes (all status success):
+
+| Name | Key | Transaction | Time (ET) |
+|---|---|---|---|
+| quote | agent-endpoint[mcp] | [0xeb52236a…d9fc](https://sepolia.etherscan.io/tx/0xeb52236a10535796dfda27e9c061b98e0751f6fd82953aefa8ee402e3866d9fc) | 21:58:48 |
+| quote | agent-endpoint[a2a] | [0x41f2a59f…7801](https://sepolia.etherscan.io/tx/0x41f2a59f89c1eeba2b35a7599dec3b29302fe80ca3d8670c70c89c009d8e7801) | |
+| quote | agent-endpoint[web] | [0xb7347b37…e7db](https://sepolia.etherscan.io/tx/0xb7347b370f5fa041545771ffc44bd8767d134f15a9afc7c3ce655b8874e4e7db) | |
+| quote | url | [0x397e5db4…2dbc](https://sepolia.etherscan.io/tx/0x397e5db426e0fb009a1349e58229073b216b855b6ffd1a1e6b1d5e5f12ba2dbc) | |
+| treasury | agent-endpoint[mcp] | [0x1f11b94b…bc7f](https://sepolia.etherscan.io/tx/0x1f11b94b1afeef6202a604fd352be36debd14c91a4e980716e075fc5f919bc7f) | |
+| treasury | agent-endpoint[a2a] | [0x675afab7…8d79](https://sepolia.etherscan.io/tx/0x675afab7b26fac9b92274adfa161d001bea0841d8f04d464c85479cf626a8d79) | |
+| treasury | agent-endpoint[web] | [0x6a5095b4…c26c](https://sepolia.etherscan.io/tx/0x6a5095b4878c69baf120bc1537bd7e31bf7152b5aa46b6588b1feff81222c26c) | |
+| treasury | url | [0xa16d845a…6716](https://sepolia.etherscan.io/tx/0xa16d845abff86cad80de632d9304cd54688e18e02786344d0eac6702ff346716) | |
+| comps | agent-endpoint[mcp] | [0xfb6626dc…f89c](https://sepolia.etherscan.io/tx/0xfb6626dc2159dc8f3a4e3c84f7a52bc0798b1e0987621806b404372b9fcff89c) | |
+| comps | agent-endpoint[a2a] | [0x84c6f527…7b26](https://sepolia.etherscan.io/tx/0x84c6f527708eda6f53466a87839cdec4297e2105646f9445f32cb98a61867b26) | |
+| comps | agent-endpoint[web] | [0xbea0287e…2949](https://sepolia.etherscan.io/tx/0xbea0287e90bf03496193193cbcf0df28a8ea13a483c321f6cf47217eed132949) | |
+| comps | url | [0x93573551…33e6](https://sepolia.etherscan.io/tx/0x935735516bd7b4028f0edfac66085005d8baf80ae0d38c9ba4f2c1305ab533e6) | 22:02:48 |
