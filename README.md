@@ -6,6 +6,8 @@ An agent-to-agent market for data-licence quotes. A caller pays an x402 toll in 
 
 ETHGlobal Agentic Markets, December 2026. Classic "From Scratch". Testnets only.
 
+Live demo: https://licencedesk.vercel.app
+
 ![The desk, with live ENS reads and a live Uniswap quote](docs/screenshots/desk.png)
 
 ## What works without a key
@@ -112,11 +114,11 @@ Feedback for the Uniswap team is `FEEDBACK.md`. Submit it at https://developers.
 
 On-chain results from 3 Dec are in `docs/onchain-log.md`.
 
-- Names: `cubiczan-licence.eth` is registered on Sepolia, with `quote`, `treasury` and `comps` registered in its subregistry. All three subnames carry their ENSIP-26 records, and `quote` has the ENSIP-31 `payment-preference` record. The endpoint records still point at `http://localhost:3000`.
+- Names: `cubiczan-licence.eth` is registered on Sepolia, with `quote`, `treasury` and `comps` registered in its subregistry. All three subnames carry their ENSIP-26 records, and `quote` has the ENSIP-31 `payment-preference` record. The endpoint records point at https://licencedesk.vercel.app.
 - Hedera: ledger topic `0.0.11720515` and audit topic `0.0.11720516` exist. One x402 toll of 0.001 HBAR settled through Blocky402, tagged `self-test`. Qualifying revenue still needs a payer that is not one of our accounts. Two accounts created by an earlier `hedera:setup` run (3 HBAR each) have lost keys. The script now writes each key to `.env` before the next create.
 - Swaps: the Uniswap swap on Sepolia and the SaucerSwap WHBAR to SAUCE swap on Hedera testnet are both signed. See `docs/onchain-log.md`.
 - ERC-8004 registry link is not set. HCS-14 ids are computed locally.
 - Enhanced Access Control (treasury key limited to its own price record) is not granted.
-- No Vercel deployment yet, so there is no public demo URL. The app is the Next.js server above.
+- The desk is live at https://licencedesk.vercel.app. The ENS endpoint records point there. Uniswap feedback is `FEEDBACK.md` at https://github.com/Cubiczan/licencedesk/blob/main/FEEDBACK.md.
 - No demo video.
 - The Trading API path is implemented and unexercised until `UNISWAP_API_KEY` is set.
