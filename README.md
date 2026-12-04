@@ -18,7 +18,7 @@ ETHGlobal Agentic Markets, December 2026. Classic "From Scratch". Testnets only.
 - `POST /api/mcp` lists tools. Calling a tool returns the paid URL rather than a free quote.
 - `GET /.well-known/agent.json` is the A2A card. Endpoint fields are the ENS text records only.
 
-With `X402_ENABLED=true` and a quote account id, `GET /api/quote` returns **402** and a `PAYMENT-REQUIRED` header for the exact scheme on `hedera:testnet`, settled by Blocky402 (`https://api.testnet.blocky402.com`, fee payer advertised as `0.0.7162784`). That was checked against the live facilitator. No toll was paid from this build, because this machine has no Hedera key.
+With `X402_ENABLED=true` and a quote account id, `GET /api/quote` returns **402** and a `PAYMENT-REQUIRED` header for the exact scheme on `hedera:testnet`, settled by Blocky402 (`https://api.testnet.blocky402.com`, fee payer advertised as `0.0.7162784`). That was checked against the live facilitator. One toll was settled on 3 Dec; see `docs/onchain-log.md`.
 
 ## Setup
 
@@ -38,8 +38,8 @@ Do these from a machine that holds the keys. Nothing here is committed.
 |---|---|---|
 | `npm run ens:status` | `SEPOLIA_RPC_URL` optional | Live `isAvailable` and one-year MockUSDC rent. No key. |
 | `npm run ens:register` | none | Re-checks availability and prints the Sepolia app steps. It does not broadcast. |
-| `npm run ens:records` | `AGENT_ETH_PRIVATE_KEY`, `PUBLIC_BASE_URL` | Writes ENSIP-26 text records once the names resolve. Also tries the ENSIP-31 `payment-preference` data record (native ETH on Sepolia). |
-| `npm run hedera:setup` | `HEDERA_OPERATOR_ID`, `HEDERA_OPERATOR_KEY` | Creates three ECDSA accounts and two HCS topics. Prints the new keys once. Copy them into `.env`. |
+| `npm run ens:records` | `AGENT_ETH_PRIVATE_KEY`, `PUBLIC_BASE_URL` | Writes ENSIP-26 text records once the names resolve, and waits for each receipt before the next write. Also tries the ENSIP-31 `payment-preference` data record (native ETH on Sepolia). |
+| `npm run hedera:setup` | `HEDERA_OPERATOR_ID`, `HEDERA_OPERATOR_KEY` | Creates three ECDSA accounts and two HCS topics. Writes each new id and key to `.env` before creating the next account. Private keys are not printed. |
 | `npm run buy:quote` | `HEDERA_COMPS_ACCOUNT_ID`, `HEDERA_COMPS_KEY`, server running, `X402_ENABLED=true` | Pays the quote toll. Tagged `self-test`, so it is not qualifying revenue. For an outside payer set `HEDERA_PAYER_ID` and `HEDERA_PAYER_KEY` instead. |
 | `npm run treasury:act` | `HEDERA_TREASURY_ACCOUNT_ID`, `HEDERA_TREASURY_KEY` | Prints the decision. Add `--execute` to sign the SaucerSwap swap. Add `--approve` when the size is over the threshold (`TREASURY_APPROVAL_TOKEN`). |
 | `npm run uniswap:swap` | none to quote; `AGENT_ETH_PRIVATE_KEY` and `--execute` to swap | Quotes Sepolia QuoterV2. Optionally quotes the Trading API when `UNISWAP_API_KEY` and `AGENT_ETH_ADDRESS` are set. |
@@ -110,11 +110,13 @@ Feedback for the Uniswap team is `FEEDBACK.md`. Submit it at https://developers.
 
 ## Still open against the prize checklists
 
-- The names are not registered yet. `npm run ens:status` shows `cubiczan-licence` available. Until `ens:records` has run, the fleet is honestly empty.
-- No Hedera account, topic, or paid toll exists yet. `hedera:setup` and `buy:quote` are the steps. Qualifying revenue still needs a payer that is not one of our accounts.
-- The SaucerSwap swap and the Uniswap swap are coded and the quotes are live. Neither has been signed.
-- ERC-8004 registry link is not set. HCS-14 ids are computed locally and are written on chain only when a decision or a toll is logged to HCS.
-- Enhanced Access Control (treasury key limited to its own price record) is not granted. The resolver has to exist first.
+On-chain results from 3 Dec are in `docs/onchain-log.md`.
+
+- Names: `cubiczan-licence.eth` is registered on Sepolia, with `quote`, `treasury` and `comps` registered in its subregistry. All three subnames carry their ENSIP-26 records, and `quote` has the ENSIP-31 `payment-preference` record. The endpoint records still point at `http://localhost:3000`.
+- Hedera: ledger topic `0.0.11720515` and audit topic `0.0.11720516` exist. One x402 toll of 0.001 HBAR settled through Blocky402, tagged `self-test`. Qualifying revenue still needs a payer that is not one of our accounts. Two accounts created by an earlier `hedera:setup` run (3 HBAR each) have lost keys. The script now writes each key to `.env` before the next create.
+- Swaps: the Uniswap swap on Sepolia and the SaucerSwap WHBAR to SAUCE swap on Hedera testnet are both signed. See `docs/onchain-log.md`.
+- ERC-8004 registry link is not set. HCS-14 ids are computed locally.
+- Enhanced Access Control (treasury key limited to its own price record) is not granted.
 - No Vercel deployment yet, so there is no public demo URL. The app is the Next.js server above.
 - No demo video.
 - The Trading API path is implemented and unexercised until `UNISWAP_API_KEY` is set.

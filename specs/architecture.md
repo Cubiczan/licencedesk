@@ -8,7 +8,7 @@ LicenceDesk is three agents under one ENS parent, plus a public desk UI. The par
 hire agent / MCP / A2A
         |
         v
-  quote.licencedesk.eth          comps.licencedesk.eth
+  quote.cubiczan-licence.eth          comps.cubiczan-licence.eth
   x402 toll in HBAR              x402 toll in HBAR
   prices a data licence          returns the rate-card comparables
         |                                ^
@@ -18,7 +18,7 @@ hire agent / MCP / A2A
   HCS ledger topic  (revenue and cost)
         |
         v
-  treasury.licencedesk.eth
+  treasury.cubiczan-licence.eth
   reads float, margin, SaucerSwap quote, Uniswap spot
   guardrails: caps, approval threshold, shutdown floor
   one DeFi action on Hedera (SaucerSwap WHBAR to SAUCE)

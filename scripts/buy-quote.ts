@@ -39,7 +39,8 @@ const params = new URLSearchParams({
   territory: "uk",
   freshness: "static",
 });
-if (!outside) params.set("counterparty", "self-test");
+// X402_SELF_TEST=true keeps the self-test tag even with a separate payer key we control.
+if (!outside || process.env.X402_SELF_TEST === "true") params.set("counterparty", "self-test");
 
 const response = await pay(`${base}/api/quote?${params.toString()}`);
 const body = await response.text();
