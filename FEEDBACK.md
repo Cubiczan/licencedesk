@@ -7,7 +7,7 @@ The Treasury agent uses two Uniswap surfaces, and they are not equal.
 ## What we integrated
 
 1. **Uniswap v3 QuoterV2 on Ethereum Sepolia**, called with `eth_call` (no API key). Contract `0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3`. For 0.0001 WETH in, the 0.05% pool against Circle's Sepolia USDC (`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`) returned about 4.73 USDC. The Aave faucet USDC was not needed. Code: `src/lib/uniswap/quote.ts` (`quoteWethToUsdc`) and `src/lib/uniswap/sepolia.ts`.
-2. **SwapRouter02** `exactInputSingle` for a native-ETH input, value equal to `amountIn`, recipient the agent wallet. Code: `src/lib/uniswap/execute.ts`. This was not broadcast from the build machine, because that machine does not hold the testnet key. `npm run uniswap:swap -- --execute` sends it.
+2. **SwapRouter02** `exactInputSingle` for a native-ETH input, value equal to `amountIn`, recipient the agent wallet. Code: `src/lib/uniswap/execute.ts`. This was broadcast on 3 December 2026 from the funded Sepolia test wallet: transaction [`0xb7a249daa95da0ba756a3873a0875dfe4c68d4cceff207a90e7bb08f45e6348c`](https://sepolia.etherscan.io/tx/0xb7a249daa95da0ba756a3873a0875dfe4c68d4cceff207a90e7bb08f45e6348c), status success, 0.0001 ETH in and 4.713158 USDC out, at 18:40:48 ET. See `docs/onchain-log.md`. `npm run uniswap:swap -- --execute` is the command.
 3. **Trading API** `POST /quote` at `https://trade-api.gateway.uniswap.org/v1/quote`, chain id 11155111, when `UNISWAP_API_KEY` is set. Code: `quoteTradingApi` in `src/lib/uniswap/quote.ts`. Without a key the desk says so and keeps the on-chain quote. It does not invent an API price.
 
 ## What got in the way

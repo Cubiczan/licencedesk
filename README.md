@@ -8,6 +8,8 @@ ETHGlobal Agentic Markets, December 2026. Classic "From Scratch". Testnets only.
 
 Live demo: https://licencedesk.vercel.app
 
+Demo video: https://github.com/Cubiczan/licencedesk/releases/tag/ethglobal-demo-video
+
 ![The desk, with live ENS reads and a live Uniswap quote](docs/screenshots/desk.png)
 
 ## What works without a key
@@ -120,5 +122,5 @@ On-chain results from 3 Dec are in `docs/onchain-log.md`.
 - ERC-8004 registry link is not set. HCS-14 ids are computed locally.
 - Enhanced Access Control (treasury key limited to its own price record) is not granted.
 - The desk is live at https://licencedesk.vercel.app. The ENS endpoint records point there. Uniswap feedback is `FEEDBACK.md` at https://github.com/Cubiczan/licencedesk/blob/main/FEEDBACK.md.
-- No demo video.
+- Demo video (1080p, 3:17, under the 3:30 limit): https://github.com/Cubiczan/licencedesk/releases/tag/ethglobal-demo-video. Submission draft: `docs/ethglobal-submission.md`.
 - The Trading API path is implemented and unexercised until `UNISWAP_API_KEY` is set.
