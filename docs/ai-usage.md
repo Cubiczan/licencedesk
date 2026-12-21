@@ -35,3 +35,7 @@ Cursor cloud agent (Grok 4.7), writing this repository after the 3 December 2026
 | `docs/ai-usage.md` | This record | Required from the first commit |
 
 The agent chose library versions from the current npm registry (`@x402/*` 2.3x needs Next.js 16) and the Sepolia registrar ABI from the verified contract, after `getRegisterPrice` reverted on a two-argument guess. The parent name default changed only after `isAvailable("licencedesk")` returned false on the live registrar.
+
+## Demo video and submission draft (3 December 2026, evening ET)
+
+The 1080p demo video was assembled with FFmpeg, Python/Pillow slides, live screenshots of https://licencedesk.vercel.app, HashScan and Etherscan, and a British English espeak-ng voiceover. Captions and hashes are taken from `docs/onchain-log.md`. The ETHGlobal form text is in `docs/ethglobal-submission.md`. Neither file copies code or assets from DealPrice, MeshCFO, Settle, AP-Check or Aegis.
